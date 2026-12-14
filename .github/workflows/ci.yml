@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Pack, install, verify, and uninstall
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pack Chocolatey package
+        shell: pwsh
+        run: |
+          choco pack autotouch.nuspec
+          Get-ChildItem *.nupkg
+
+      - name: Install package from local source
+        shell: pwsh
+        run: |
+          choco install autotouch --source . -y --no-progress
+
+      - name: Verify autotouch CLI
+        shell: pwsh
+        run: |
+          $versionOutput = & autotouch --version
+          Write-Host "Version output: $versionOutput"
+          if ($LASTEXITCODE -ne 0) {
+            throw "autotouch --version exited with code $LASTEXITCODE"
+          }
+          if ($versionOutput -notmatch '0\.2\.0') {
+            throw "Expected version 0.2.0 in output, got: $versionOutput"
+          }
+
+          & autotouch --help
+          if ($LASTEXITCODE -ne 0) {
+            throw "autotouch --help exited with code $LASTEXITCODE"
+          }
+
+      - name: Uninstall package
+        shell: pwsh
+        run: |
+          choco uninstall autotouch -y --no-progress

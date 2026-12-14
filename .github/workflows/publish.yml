@@ -1,0 +1,30 @@
+name: Publish to Chocolatey
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  publish:
+    name: Pack and push to community.chocolatey.org
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pack Chocolatey package
+        shell: pwsh
+        run: |
+          choco pack autotouch.nuspec
+
+      - name: Push package to Chocolatey Community Repository
+        shell: pwsh
+        env:
+          CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_API_KEY }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:CHOCOLATEY_API_KEY)) {
+            throw "CHOCOLATEY_API_KEY repository secret is not configured."
+          }
+          $nupkg = (Get-ChildItem -Filter 'autotouch.*.nupkg' | Select-Object -First 1).FullName
+          choco push "$nupkg" --source https://push.chocolatey.org/ --api-key "$env:CHOCOLATEY_API_KEY"

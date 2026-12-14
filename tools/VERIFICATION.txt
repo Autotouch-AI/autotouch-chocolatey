@@ -1,0 +1,23 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+This package downloads the official Autotouch CLI binary archive directly from
+the upstream GitHub Release published by Autotouch AI:
+
+1. Download URL (64-bit Windows):
+   https://github.com/Autotouch-AI/autotouch-go/releases/download/v0.2.0/autotouch_0.2.0_windows_amd64.zip
+
+2. Published Checksums:
+   https://github.com/Autotouch-AI/autotouch-go/releases/download/v0.2.0/checksums.txt
+
+3. Expected SHA256 checksum (autotouch_0.2.0_windows_amd64.zip):
+   42424a4cbd136941ee06518a3ffe948ce7e8f572844a2a0ea7162c5ee0bba7ec
+
+4. Verify locally with PowerShell:
+   Get-FileHash autotouch_0.2.0_windows_amd64.zip -Algorithm SHA256
+
+5. Source Code and License:
+   Source repository: https://github.com/Autotouch-AI/autotouch-go
+   License (MIT): https://github.com/Autotouch-AI/autotouch-go/blob/v0.2.0/LICENSE
+   The full license text is also included in tools\LICENSE.txt.

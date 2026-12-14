@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>autotouch</id>
+    <version>0.2.0</version>
+    <packageSourceUrl>https://github.com/Autotouch-AI/autotouch-chocolatey</packageSourceUrl>
+    <owners>autotouchai</owners>
+    <title>Autotouch CLI</title>
+    <authors>Autotouch AI</authors>
+    <projectUrl>https://www.autotouch.ai</projectUrl>
+    <iconUrl>https://www.autotouch.ai/apple-touch-icon.png</iconUrl>
+    <copyright>Copyright (c) 2026 Autotouch AI</copyright>
+    <licenseUrl>https://github.com/Autotouch-AI/autotouch-go/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/Autotouch-AI/autotouch-go</projectSourceUrl>
+    <docsUrl>https://www.autotouch.ai/docs/api/quickstart</docsUrl>
+    <bugTrackerUrl>https://github.com/Autotouch-AI/autotouch-go/issues</bugTrackerUrl>
+    <tags>autotouch cli sales engagement crm leads companies api rest</tags>
+    <summary>Command-line interface for the Autotouch AI REST API.</summary>
+    <description>Command-line interface for the Autotouch AI sales engagement platform REST API.
+
+Autotouch is the AI-first sales engagement platform for growing sales teams. AI agents research accounts, find verified emails and mobiles, build sequences and queue parallel-dialer calls. Reps approve every email and message before it goes out, and have the conversations.
+
+Use the `autotouch` CLI to verify API keys (`autotouch auth check`) and query or fetch leads and companies from scripts, CI workflows, and terminal sessions.
+
+### Environment Variables
+- `AUTOTOUCH_API_KEY`: Developer API key (required for API requests)
+- `AUTOTOUCH_BASE_URL`: Optional API base URL override (default: `https://app.autotouch.ai/api`)
+
+### Documentation
+- API Quickstart: https://www.autotouch.ai/docs/api/quickstart
+- Source repository: https://github.com/Autotouch-AI/autotouch-go
+</description>
+    <releaseNotes>https://github.com/Autotouch-AI/autotouch-go/releases/tag/v0.2.0</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
